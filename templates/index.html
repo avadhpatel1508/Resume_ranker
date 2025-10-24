@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Resume Ranker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>AI Resume Ranker</h2>
+    <form action="{{ url_for('upload_resume') }}" method="post" enctype="multipart/form-data">
+      <label>Upload Resume (PDF/DOCX):</label>
+      <input type="file" name="resume" accept=".pdf,.docx,.doc" required>
+
+      <label>Enter Job Description:</label>
+      <textarea name="job_desc" rows="6" required></textarea>
+
+      <button type="submit">Analyze</button>
+    </form>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>
